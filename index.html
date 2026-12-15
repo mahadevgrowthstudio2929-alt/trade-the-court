@@ -1,0 +1,384 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Trade The Court | Tennis Analysis</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100svh;
+    background:
+    radial-gradient(circle at 50% 0%, #183d38 0%, transparent 48%),
+    linear-gradient(145deg,#080f13,#101b1d 55%,#080d10);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:15px;
+    font-family:'DM Sans',sans-serif;
+    color:#fff;
+    overflow:hidden;
+}
+
+.card{
+    width:100%;
+    max-width:410px;
+    position:relative;
+    overflow:hidden;
+    padding:25px 23px 21px;
+    border-radius:25px;
+    background:linear-gradient(150deg,
+    rgba(24,43,42,.98),
+    rgba(11,20,22,.99));
+    border:1px solid rgba(218,187,119,.38);
+    box-shadow:
+    0 25px 80px rgba(0,0,0,.65),
+    inset 0 1px 0 rgba(255,255,255,.07);
+}
+
+.card:before{
+    content:"";
+    position:absolute;
+    top:-120px;
+    right:-100px;
+    width:250px;
+    height:250px;
+    border-radius:50%;
+    background:rgba(205,171,102,.10);
+    filter:blur(65px);
+    pointer-events:none;
+}
+
+.top-line{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:21px;
+}
+
+.brand-label{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:10px;
+    letter-spacing:3px;
+    color:#d8bc83;
+    font-weight:700;
+}
+
+.live{
+    font-size:9px;
+    letter-spacing:1.5px;
+    color:#a9d7b7;
+    border:1px solid rgba(135,205,154,.3);
+    padding:6px 10px;
+    border-radius:30px;
+    background:rgba(91,160,105,.08);
+}
+
+.live:before{
+    content:"";
+    display:inline-block;
+    width:6px;
+    height:6px;
+    background:#8ed5a3;
+    border-radius:50%;
+    margin-right:6px;
+    box-shadow:0 0 8px #8ed5a3;
+}
+
+.logo-area{
+    display:flex;
+    justify-content:center;
+    margin-bottom:15px;
+}
+
+.logo-frame{
+    width:91px;
+    height:91px;
+    padding:4px;
+    border-radius:23px;
+    background:linear-gradient(135deg,#e9d5a7,#9e7941,#e7d3a1);
+    box-shadow:0 8px 30px rgba(203,166,94,.16);
+}
+
+.logo-frame img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    border-radius:19px;
+    background:#101c1b;
+}
+
+.heading{
+    text-align:center;
+}
+
+.heading .eyebrow{
+    font-size:9px;
+    letter-spacing:4px;
+    color:#c6a96d;
+    font-weight:700;
+    margin-bottom:7px;
+}
+
+.heading h1{
+    font-family:'Playfair Display',serif;
+    font-size:34px;
+    line-height:1.08;
+    font-weight:800;
+    letter-spacing:-.8px;
+    background:linear-gradient(110deg,#fff4d9,#d6b875,#fff0c9);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.heading p{
+    margin-top:10px;
+    color:#b3c2bd;
+    font-size:12px;
+    letter-spacing:.25px;
+}
+
+.divider{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin:21px 0 17px;
+}
+
+.divider span{
+    height:1px;
+    flex:1;
+    background:linear-gradient(90deg,transparent,#a58b59,transparent);
+}
+
+.divider b{
+    color:#d6b875;
+    font-size:11px;
+    letter-spacing:3px;
+}
+
+.features{
+    display:grid;
+    gap:10px;
+}
+
+.feature{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:11px 12px;
+    border-radius:12px;
+    background:linear-gradient(100deg,
+    rgba(255,255,255,.055),
+    rgba(255,255,255,.018));
+    border:1px solid rgba(255,255,255,.065);
+    transition:.3s;
+}
+
+.feature:hover{
+    border-color:rgba(216,184,117,.4);
+    transform:translateX(3px);
+}
+
+.number{
+    width:29px;
+    height:29px;
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:9px;
+    background:rgba(207,174,111,.12);
+    color:#d9bd82;
+    font-family:'Space Grotesk',sans-serif;
+    font-size:11px;
+    font-weight:700;
+}
+
+.feature-text strong{
+    display:block;
+    font-size:12px;
+    color:#f2e7d0;
+    font-weight:700;
+}
+
+.feature-text small{
+    display:block;
+    font-size:10px;
+    color:#9caaa5;
+    margin-top:3px;
+}
+
+.join-btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:11px;
+    width:100%;
+    margin-top:21px;
+    padding:16px 12px;
+    border-radius:12px;
+    text-decoration:none;
+    color:#101a18;
+    font-family:'Space Grotesk',sans-serif;
+    font-size:13px;
+    font-weight:800;
+    letter-spacing:1.5px;
+    background:linear-gradient(110deg,#e9d4a4,#c5a365,#f0dcae);
+    box-shadow:0 7px 25px rgba(198,164,99,.20);
+    transition:.3s;
+    animation:glow 2.8s infinite;
+}
+
+.join-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 12px 32px rgba(198,164,99,.35);
+}
+
+.telegram-icon{
+    width:22px;
+    height:22px;
+    fill:#142522;
+}
+
+.footer{
+    margin-top:16px;
+    text-align:center;
+    color:#788a84;
+    font-size:9px;
+    letter-spacing:.7px;
+    line-height:1.7;
+}
+
+.footer strong{
+    color:#c9aa70;
+    font-weight:600;
+}
+
+@keyframes glow{
+    0%,100%{box-shadow:0 7px 20px rgba(198,164,99,.16);}
+    50%{box-shadow:0 7px 30px rgba(198,164,99,.38);}
+}
+
+@media(max-height:700px){
+    body{padding:8px;}
+    .card{padding:17px 20px;}
+    .top-line{margin-bottom:12px;}
+    .logo-frame{width:70px;height:70px;}
+    .logo-area{margin-bottom:10px;}
+    .heading h1{font-size:29px;}
+    .divider{margin:13px 0;}
+    .features{gap:7px;}
+    .feature{padding:8px 10px;}
+    .join-btn{margin-top:13px;padding:13px;}
+    .footer{margin-top:10px;}
+}
+
+@media(max-width:350px){
+    .heading h1{font-size:29px;}
+    .card{padding:18px 15px;}
+}
+</style>
+</head>
+
+<body>
+
+<main class="card">
+
+    <div class="top-line">
+        <span class="brand-label">COURT INTELLIGENCE</span>
+        <span class="live">ACTIVE COMMUNITY</span>
+    </div>
+
+    <div class="logo-area">
+        <div class="logo-frame">
+            <img src="logo.png" alt="Trade The Court Logo">
+        </div>
+    </div>
+
+    <div class="heading">
+        <div class="eyebrow">THE GAME. THE DATA. THE ANALYSIS.</div>
+
+        <h1>TRADE THE COURT</h1>
+
+        <p>A focused space for tennis insights & match analysis.</p>
+    </div>
+
+    <div class="divider">
+        <span></span>
+        <b>WHAT WE COVER</b>
+        <span></span>
+    </div>
+
+    <div class="features">
+
+        <div class="feature">
+            <div class="number">01</div>
+            <div class="feature-text">
+                <strong>Match Analysis</strong>
+                <small>Detailed pre-match perspectives</small>
+            </div>
+        </div>
+
+        <div class="feature">
+            <div class="number">02</div>
+            <div class="feature-text">
+                <strong>Player Performance</strong>
+                <small>Form, statistics & playing patterns</small>
+            </div>
+        </div>
+
+        <div class="feature">
+            <div class="number">03</div>
+            <div class="feature-text">
+                <strong>Court & Surface Insights</strong>
+                <small>Surface conditions and matchup context</small>
+            </div>
+        </div>
+
+        <div class="feature">
+            <div class="number">04</div>
+            <div class="feature-text">
+                <strong>Research-Based Reports</strong>
+                <small>Structured insights for tennis enthusiasts</small>
+            </div>
+        </div>
+
+    </div>
+
+    <a class="join-btn"
+       href="https://t.me/+zmHtM8qs9qszOWI1"
+       target="_blank"
+       rel="noopener noreferrer">
+
+        <svg class="telegram-icon" viewBox="0 0 24 24">
+            <path d="M21.8 3.2c-.3-.3-.8-.4-1.3-.2L2.1 10.1c-.9.3-.9 1.6 0 1.9l4.7 1.5 1.8 5.6c.2.7 1.1.9 1.6.4l2.7-2.7 4.7 3.5c.6.4 1.5.1 1.6-.6l3.1-15.3c.1-.5-.1-.9-.5-1.2ZM9 13.1l8.9-6.2-7.3 7.7-.4 2.9-1.2-4.4Z"/>
+        </svg>
+
+        JOIN THE COMMUNITY
+
+        <span>↗</span>
+    </a>
+
+    <div class="footer">
+        Independent Tennis Analysis & Research<br>
+        <strong>TRADE THE COURT</strong> · Explore Responsibly
+    </div>
+
+</main>
+
+</body>
+</html>
